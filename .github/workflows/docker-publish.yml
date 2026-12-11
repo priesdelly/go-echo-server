@@ -9,12 +9,6 @@ on:
   release:
     types:
       - published
-  push:
-    branches:
-      - 'release/*'
-    tags: [ 'v*.*.*' ]
-    paths-ignore:
-      - '**/README.md'
 
 env:
   # Use docker.io for Docker Hub if empty
