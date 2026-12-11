@@ -112,7 +112,7 @@ func rootRouteHandler(w http.ResponseWriter, r *http.Request) {
 		// Check if the status code is within the valid range (100 - 599)
 		if statusCode < http.StatusContinue || statusCode > 599 {
 			// Invalid status code range
-			http.Error(w, "Invalid status code range", http.StatusNotFound)
+			http.Error(w, "Invalid status code range", http.StatusBadRequest)
 			return
 		}
 
