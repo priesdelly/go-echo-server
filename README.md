@@ -1,79 +1,72 @@
-# Go HTTP Request Echo Server (Request -> Response)
-This simple Go application demonstrates how to create an HTTP server that echoes back the request details (method, URL, headers, and body) in JSON format.
+# Go HTTP Request Echo Server
 
-**Features:**
+An HTTP server that returns the request method, URL, headers and body as JSON. It accepts any method on any path. It uses only the Go standard library.
 
-- Handles all HTTP methods (GET, POST, PUT, etc.)
-- Uses only native Go libraries for dependencies
-- GET Param (like http://localhost:8080/test1/test2?sleep=1000&status=202)
-  - status - return with HTTP code
-  - sleep - sleep response in ms (eg. 1000)
+## Run
 
-**Running the Application:**
+Requires Go 1.27 or later.
 
-1. Save the code as `main.go`.
-2. Run the application using: `go run main.go`
-3. The server listens on port 8080 by default. Set `ECHO_PORT` to change it (see [Configuration](#configuration)).
-
-**Testing:**
-
-You can test the application using tools like curl or Postman. Send a request to `http://localhost:8080` (or the appropriate URL if running on a different machine) with any HTTP method and optional body content. The response will be a JSON object containing the request details.
-
-
-## Build Requirements:
-
-Go version 1.22 or later (instructions on installing Go can be found at https://go.dev/doc/install)
-
-**Installation:**
-
-Clone this repository:
-``` bash
+```bash
 git clone https://github.com/priesdelly/go-echo-server.git
-```
-Navigate to the project directory:
-``` bash
 cd go-echo-server
-```
-Run go mod download to download dependencies:
-```bash
-go mod download
-```
-Build the application:
-```bash
-go build -o app
+go run .
 ```
 
-## Running the Application:
-
-Execute the built binary:
-```bash
-./app
-```
-**Example Usage:**
-```bash
-curl --location 'http://localhost:8080/call/req-res'
-```
-
-## Configuration
-
-The server reads the port from the `ECHO_PORT` environment variable. If it is not set, the server uses `8080`.
+The server listens on port `8080`. Set `ECHO_PORT` to use a different port:
 
 ```bash
-ECHO_PORT=9191 ./app
+ECHO_PORT=9191 go run .
 ```
 
-To use a `.env` file, copy the example file and load it into your shell before you run the app. The app does not read `.env` by itself.
+The app does not read `.env` by itself. To use one, load it into your shell first:
 
 ```bash
 cp .env.example .env
 set -a && source .env && set +a
-./app
+go run .
+```
+
+## Usage
+
+```bash
+curl -X POST 'http://localhost:8080/test?status=202&sleep=1000' -d 'hello'
+```
+
+```json
+{"method":"POST","path":"/test?status=202&sleep=1000","header":{...},"body":"hello"}
+```
+
+Query parameters:
+
+| Parameter | Effect | Invalid value |
+| --- | --- | --- |
+| `status` | Respond with this HTTP code (100–599) | 400 |
+| `sleep` | Delay the response by this many milliseconds | 400 |
+
+## Make targets
+
+| Command | Does |
+| --- | --- |
+| `make build` | Build the `app` binary |
+| `make test` | Run the unit tests |
+| `make tidy` | Run `go mod tidy` |
+| `make docker-build` | Build the `go-echo-server` image |
+
+## Docker
+
+```bash
+make docker-build
+docker run -p 8080:8080 go-echo-server
+```
+
+To use a different port, pass `ECHO_PORT` and publish the same port:
+
+```bash
+docker run -e ECHO_PORT=9191 -p 9191:9191 go-echo-server
 ```
 
 ## License
 
-This project is licensed under the MIT License - see the [LICENSE.md](LICENSE.md) file for details.
+MIT. See [LICENSE.md](LICENSE.md).
 
-Author(s):
-- [Priesdelly](https://github.com/priesdelly)
-
+Author: [Priesdelly](https://github.com/priesdelly)
