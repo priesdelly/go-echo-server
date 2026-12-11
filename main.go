@@ -25,14 +25,9 @@ type HTTPRequestDetails struct {
 func main() {
 	log.Println("== Start App ==")
 
-	port := os.Getenv("ECHO_PORT")
-	if port == "" {
-		port = "8080"
-	}
-
 	// Create a new HTTP server
 	srv := &http.Server{
-		Addr: ":" + port,
+		Addr: listenAddr(),
 	}
 
 	// Define HTTP handlers
@@ -68,6 +63,14 @@ func main() {
 	log.Printf("Server exiting")
 
 	log.Println("== End App ==")
+}
+
+func listenAddr() string {
+	port := os.Getenv("ECHO_PORT")
+	if port == "" {
+		port = "8080"
+	}
+	return ":" + port
 }
 
 // rootRouteHandler handles the root route and extracts request details, handles optional sleep and
