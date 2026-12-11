@@ -13,7 +13,7 @@ This simple Go application demonstrates how to create an HTTP server that echoes
 
 1. Save the code as `main.go`.
 2. Run the application using: `go run main.go`
-3. The server will listen on port 8080.
+3. The server listens on port 8080 by default. Set `ECHO_PORT` to change it (see [Configuration](#configuration)).
 
 **Testing:**
 
@@ -52,6 +52,22 @@ Execute the built binary:
 **Example Usage:**
 ```bash
 curl --location 'http://localhost:8080/call/req-res'
+```
+
+## Configuration
+
+The server reads the port from the `ECHO_PORT` environment variable. If it is not set, the server uses `8080`.
+
+```bash
+ECHO_PORT=9191 ./app
+```
+
+To use a `.env` file, copy the example file and load it into your shell before you run the app. The app does not read `.env` by itself.
+
+```bash
+cp .env.example .env
+set -a && source .env && set +a
+./app
 ```
 
 ## License
