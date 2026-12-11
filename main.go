@@ -25,9 +25,14 @@ type HTTPRequestDetails struct {
 func main() {
 	log.Println("== Start App ==")
 
+	port := os.Getenv("ECHO_PORT")
+	if port == "" {
+		port = "8080"
+	}
+
 	// Create a new HTTP server
 	srv := &http.Server{
-		Addr: ":8080",
+		Addr: ":" + port,
 	}
 
 	// Define HTTP handlers
